@@ -319,7 +319,7 @@
 
                 <div class="button-group">
                     <button class="btn-calculate" onclick="calculate()">📊 計算する</button>
-                    <button class="btn-reset" onclick="resetForm()">🔄 リセット</button>
+                    <button class="btn-reset" onclick="resetForm()">🔄 結果をクリア</button>
                 </div>
             </div>
 
@@ -606,10 +606,11 @@
         }
 
         function resetForm() {
-            document.getElementById('principal').value = '500000';
-            document.getElementById('annualRate').value = '15.0';
-            document.getElementById('monthlyPayment').value = '10000';
+            // 結果セクションのみをクリア（入力値はそのまま保持）
             document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('messageArea').innerHTML = '';
+            document.getElementById('summary').innerHTML = '';
+            document.getElementById('scheduleBody').innerHTML = '';
         }
 
         // ウィンドウリサイズ時にグラフを再描画
