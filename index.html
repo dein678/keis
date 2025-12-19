@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>返済計算ツール - トップページ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: block;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .tool-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #667eea;
+        }
+
+        .tool-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .tool-card .features {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .features-list li {
+            padding: 3px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .info-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .tool-card h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💳 返済計算ツール</h1>
+        <p class="subtitle">クレジットカード・ローンの返済シミュレーション</p>
+
+        <div class="tools-grid">
+            <a href="revo_calculator.html" class="tool-card">
+                <h2>📊 基本計算ツール</h2>
+                <p>実日数ベースの日割り計算で、正確な返済スケジュールを確認できます。</p>
+                <div class="features">
+                    <ul class="features-list">
+                        <li>実日数での日割り計算</li>
+                        <li>グラフ表示機能</li>
+                        <li>詳細な返済スケジュール表</li>
+                    </ul>
+                </div>
+            </a>
+
+            <a href="revo_calculator_simple.html" class="tool-card">
+                <h2>⚡ シンプル計算ツール</h2>
+                <p>必要最低限の機能でサクッと計算。軽量版で動作が速いです。</p>
+                <div class="features">
+                    <ul class="features-list">
+                        <li>シンプルなUI</li>
+                        <li>高速計算</li>
+                        <li>基本的な返済情報</li>
+                    </ul>
+                </div>
+            </a>
+
+            <a href="revo_calculator_export.html" class="tool-card">
+                <h2>💾 エクスポート対応版</h2>
+                <p>計算結果をCSVやPDFで保存できる高機能版です。</p>
+                <div class="features">
+                    <ul class="features-list">
+                        <li>CSV/PDF出力機能</li>
+                        <li>印刷最適化</li>
+                        <li>データ保存可能</li>
+                    </ul>
+                </div>
+            </a>
+
+            <a href="slide_calculator.html" class="tool-card">
+                <h2>📉 残高スライド方式</h2>
+                <p>残高減少に応じて返済額も段階的に減少するタイプの計算ツールです。</p>
+                <div class="features">
+                    <ul class="features-list">
+                        <li>残高スライド計算</li>
+                        <li>返済額の変動表示</li>
+                        <li>段階的な返済シミュレーション</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+
+        <div class="info-section">
+            <h3>📖 このツールについて</h3>
+            <p>
+                クレジットカードのリボ払いやローンの返済計算を簡単に行えるWebツールです。
+                すべての計算はブラウザ上で完結し、個人情報は一切サーバーに送信されません。
+            </p>
+            <p>
+                各ツールは用途に応じて選択できます。基本的な計算なら「基本計算ツール」、
+                サクッと確認したいなら「シンプル計算ツール」、データを保存したいなら「エクスポート対応版」をご利用ください。
+            </p>
+
+            <div class="warning">
+                <strong>⚠️ 注意事項</strong><br>
+                このツールの計算結果はあくまで目安です。実際の返済額は金融機関の規定により異なる場合があります。
+                正確な情報は各金融機関にご確認ください。
+            </div>
+        </div>
+    </div>
+</body>
+</html>

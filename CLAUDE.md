@@ -351,7 +351,7 @@ keis/
 ├── CLAUDE.md              # プロジェクト仕様書
 ├── README.md              # ユーザー向けドキュメント
 ├── index.html             # メイン計算ツール
-├── revo_calculator.html   # リボ払い計算ツール（完成済み）
+├── revo_calculator.html   # 計算ツール（完成済み）
 ├── slide_calculator.html  # 残高スライド方式ツール（開発予定）
 ├── g/                     # 参考画像フォルダ
 │   ├── 1.png             # リボ払い説明画像
@@ -475,8 +475,8 @@ git status
 # 変更ファイルを追加
 git add .
 
-# コミット（例: feat: リボ払い計算ツール完成）
-git commit -m "feat: リボ払い計算ツール完成"
+# コミット（例: feat: 計算ツール完成）
+git commit -m "feat: 計算ツール完成"
 
 # GitHubへプッシュ
 git push origin main
@@ -671,7 +671,7 @@ cd C:\c\Users\user\keis
 
 #### セッション1: 既存ツール情報・新規開発要件の統合
 - **情報ソース**: `g2/cd.txt`（Claude.ai会話ログより）
-- **既存ツール確認**: リボ払い計算ツール（revo_calculator.html）の存在確認
+- **既存ツール確認**: 計算ツール（revo_calculator.html）の存在確認
 - **新規要件追加**: 残高スライド方式ツールの開発要件を追加
 
 #### セッション2: 計算ツール開発・Git管理開始 ✅
@@ -681,7 +681,7 @@ cd C:\c\Users\user\keis
 - 開発ツール活用セクション作成
 - 開発フロー4ステップを明記
 
-**2. リボ払い計算ツール (revo_calculator.html) 作成** ✅
+**2. 計算ツール (revo_calculator.html) 作成** ✅
 - 実日数ベースの日割り計算実装
 - 入力項目: 利用額、年利率、月々返済額
 - グラフ表示: Canvas APIで残高推移を可視化
@@ -699,7 +699,7 @@ cd C:\c\Users\user\keis
 **4. Git初回コミット** ✅
 - コミットID: `a4107c6`
 - 8ファイル、1721行を追加
-- コミットメッセージ: `feat: 初回コミット - リボ払い計算ツール完成`
+- コミットメッセージ: `feat: 初回コミット - 計算ツール完成`
 
 **5. UIバグ修正** ✅
 - リセットボタンの挙動変更
@@ -723,7 +723,7 @@ cd C:\c\Users\user\keis
 - サンプル表現を拡充
 
 #### 成果物
-- **revo_calculator.html**: リボ払い計算ツール
+- **revo_calculator.html**: 計算ツール
 - **slide_calculator.html**: 残高スライド方式計算ツール
 - **README.md**: ユーザー向けドキュメント
 - **CLAUDE.md**: 開発仕様書（更新）
@@ -732,7 +732,7 @@ cd C:\c\Users\user\keis
 ```
 0389545 feat: 残高スライド方式計算ツールを追加
 e9e366c fix: リセットボタンを「結果のみクリア」に変更
-a4107c6 feat: 初回コミット - リボ払い計算ツール完成
+a4107c6 feat: 初回コミット - 計算ツール完成
 ```
 
 #### 次回以降のタスク候補
@@ -746,7 +746,7 @@ a4107c6 feat: 初回コミット - リボ払い計算ツール完成
 
 ## 🎯 既存ツール情報
 
-### リボ払い計算ツール（revo_calculator.html）✅
+### 計算ツール（revo_calculator.html）✅
 
 **開発状況**: 完成済み
 **ファイル名**: `revo_calculator.html`（単一HTMLファイル）

@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>リボ払い計算ツール - 実日数ベース日割り計算</title>
+    <title>計算ツール - 実日数ベース日割り計算</title>
     <style>
         * {
             margin: 0;
@@ -160,26 +160,6 @@
             opacity: 0.9;
         }
 
-        .chart-container {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-
-        .chart-container h2 {
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .chart {
-            width: 100%;
-            height: 300px;
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            position: relative;
-        }
 
         .table-container {
             background: #f8f9fa;
@@ -276,22 +256,12 @@
             }
         }
 
-        .canvas-container {
-            position: relative;
-            width: 100%;
-            height: 300px;
-        }
-
-        canvas {
-            width: 100% !important;
-            height: 100% !important;
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>💳 リボ払い計算ツール</h1>
+            <h1>💳 計算ツール</h1>
             <p>実日数ベースの日割り計算で正確なシミュレーション</p>
         </div>
 
@@ -300,20 +270,20 @@
                 <h2 style="margin-bottom: 25px; color: #333;">📝 入力項目</h2>
 
                 <div class="input-group">
-                    <label for="principal">ご利用予定額（元金）</label>
-                    <input type="number" id="principal" placeholder="500000" value="500000">
-                    <div class="input-hint">例: 50万円の場合は「500000」と入力</div>
+                    <label for="principal">ご利用予定額（円）</label>
+                    <input type="number" id="principal" placeholder="500000" value="500000" min="1">
+                    <div class="input-hint">例: 500,000円の場合は「500000」と入力</div>
                 </div>
 
                 <div class="input-group">
                     <label for="annualRate">年利率（%）</label>
-                    <input type="number" id="annualRate" placeholder="15.0" value="15.0" step="0.1">
-                    <div class="input-hint">クレジットカードは通常15%〜18%程度</div>
+                    <input type="number" id="annualRate" placeholder="15.0" value="15.0" step="0.1" min="0.1" max="20">
+                    <div class="input-hint">クレジットカードは通常15%前後。0.1%〜20%で入力。</div>
                 </div>
 
                 <div class="input-group">
-                    <label for="monthlyPayment">月々のお支払額</label>
-                    <input type="number" id="monthlyPayment" placeholder="10000" value="10000">
+                    <label for="monthlyPayment">毎月の支払額（円）</label>
+                    <input type="number" id="monthlyPayment" placeholder="10000" value="10000" min="1">
                     <div class="input-hint">毎月の返済額を入力してください</div>
                 </div>
 
@@ -328,23 +298,16 @@
 
                 <div class="summary" id="summary"></div>
 
-                <div class="chart-container">
-                    <h2>📈 残高推移グラフ</h2>
-                    <div class="canvas-container">
-                        <canvas id="balanceChart"></canvas>
-                    </div>
-                </div>
-
                 <div class="table-container">
                     <h2>📋 返済スケジュール表</h2>
                     <table id="scheduleTable">
                         <thead>
                             <tr>
                                 <th>回数</th>
-                                <th>支払日</th>
+                                <th>支払月</th>
                                 <th>返済額</th>
                                 <th>利息</th>
-                                <th>元金</th>
+                                <th>元本</th>
                                 <th>残高</th>
                                 <th>日数</th>
                             </tr>
@@ -370,7 +333,6 @@
             const annualRate = parseFloat(document.getElementById('annualRate').value);
             const monthlyPayment = parseFloat(document.getElementById('monthlyPayment').value);
 
-            // バリデーション
             const messageArea = document.getElementById('messageArea');
             messageArea.innerHTML = '';
 
@@ -380,27 +342,24 @@
             }
 
             if (!annualRate || annualRate <= 0 || annualRate > 20) {
-                messageArea.innerHTML = '<div class="error">⚠️ 年利率は0.1%〜20%の範囲で入力してください</div>';
+                messageArea.innerHTML = '<div class="error">⚠️ 年利率は0.1%〜20%で入力してください</div>';
                 return;
             }
 
             if (!monthlyPayment || monthlyPayment <= 0) {
-                messageArea.innerHTML = '<div class="error">⚠️ 月々のお支払額を正しく入力してください</div>';
+                messageArea.innerHTML = '<div class="error">⚠️ 毎月の支払額を正しく入力してください</div>';
                 return;
             }
 
-            // 最低返済額チェック
             const minMonthlyInterest = principal * (annualRate / 100 / 365) * 30;
             if (monthlyPayment <= minMonthlyInterest) {
-                messageArea.innerHTML = '<div class="error">⚠️ 月々の返済額が利息を下回っています。返済額を増やしてください。<br>最低返済額の目安: ' + formatNumber(minMonthlyInterest * 1.2) + '円</div>';
+                const suggestion = Math.ceil(minMonthlyInterest * 1.2);
+                messageArea.innerHTML = '<div class="error">⚠️ 月の返済額が利息を下回っています。返済額を増やしてください。<br>目安の最低返済額: ' + formatNumber(suggestion) + '円</div>';
                 return;
             }
 
-            // 計算実行
             const result = calculateSchedule(principal, annualRate, monthlyPayment);
-
-            // 結果表示
-            displayResults(result, principal, annualRate, monthlyPayment);
+            displayResults(result, principal);
         }
 
         function calculateSchedule(principal, annualRate, monthlyPayment) {
@@ -422,26 +381,20 @@
                 const month = currentDate.getMonth();
                 const daysInMonth = getDaysInMonth(year, month);
 
-                // 実日数ベースの日割り計算
                 const dailyRate = annualRate / 100 / 365;
                 const monthlyInterest = balance * dailyRate * daysInMonth;
 
-                // 元金充当額
                 let principalPayment = monthlyPayment - monthlyInterest;
-
-                // 最終回の調整
                 let actualPayment = monthlyPayment;
                 if (principalPayment >= balance) {
                     principalPayment = balance;
                     actualPayment = principalPayment + monthlyInterest;
                 }
 
-                // 残高更新
                 balance -= principalPayment;
                 totalInterest += monthlyInterest;
                 totalPayment += actualPayment;
 
-                // スケジュール記録
                 schedule.push({
                     month: monthCount,
                     date: `${year}年${month + 1}月`,
@@ -452,32 +405,29 @@
                     days: daysInMonth
                 });
 
-                // 次月へ
                 currentDate.setMonth(currentDate.getMonth() + 1);
             }
 
             return {
-                schedule: schedule,
+                schedule,
                 totalMonths: monthCount,
-                totalInterest: totalInterest,
-                totalPayment: totalPayment,
+                totalInterest,
+                totalPayment,
                 completed: balance <= 0
             };
         }
 
-        function displayResults(result, principal, annualRate, monthlyPayment) {
+        function displayResults(result, principal) {
             const messageArea = document.getElementById('messageArea');
 
-            // 警告・成功メッセージ
             if (!result.completed) {
-                messageArea.innerHTML = '<div class="error">⚠️ 240ヶ月（20年）以内に完済できません。月々の返済額を増やしてください。</div>';
+                messageArea.innerHTML = '<div class="error">⚠️ 240ヶ月（20年）以内に完済できません。月の返済額を増やしてください。</div>';
             } else if (result.totalMonths > 120) {
-                messageArea.innerHTML = '<div class="warning">⚠️ 返済期間が10年を超えています。総利息額が高額になるため、返済額の増額をご検討ください。</div>';
+                messageArea.innerHTML = '<div class="warning">⚠️ 返済期間が10年を超えています。総利息額が大きくなるため、返済額の増額を検討してください。</div>';
             } else {
-                messageArea.innerHTML = '<div class="success">✅ 返済計画が正常に計算されました</div>';
+                messageArea.innerHTML = '<div class="success">✅ 返済計画を計算しました</div>';
             }
 
-            // サマリー表示
             const summaryHTML = `
                 <div class="summary-card">
                     <h3>完済までの期間</h3>
@@ -495,96 +445,18 @@
                     <div class="unit">円</div>
                 </div>
                 <div class="summary-card">
-                    <h3>利息率</h3>
+                    <h3>利息比率</h3>
                     <div class="value">${((result.totalInterest / principal) * 100).toFixed(1)}</div>
                     <div class="unit">%</div>
                 </div>
             `;
             document.getElementById('summary').innerHTML = summaryHTML;
 
-            // グラフ描画
-            drawChart(result.schedule);
-
-            // テーブル表示
             displayTable(result.schedule);
 
-            // 結果セクションを表示
-            document.getElementById('resultSection').style.display = 'block';
-            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function drawChart(schedule) {
-            const canvas = document.getElementById('balanceChart');
-            const ctx = canvas.getContext('2d');
-
-            // Canvas サイズ設定
-            const container = canvas.parentElement;
-            canvas.width = container.clientWidth;
-            canvas.height = container.clientHeight;
-
-            const width = canvas.width;
-            const height = canvas.height;
-            const padding = 50;
-
-            // クリア
-            ctx.clearRect(0, 0, width, height);
-
-            // データ準備
-            const maxBalance = Math.max(...schedule.map(s => s.balance));
-            const maxMonths = schedule.length;
-
-            // グリッド描画
-            ctx.strokeStyle = '#e0e0e0';
-            ctx.lineWidth = 1;
-
-            for (let i = 0; i <= 5; i++) {
-                const y = padding + (height - 2 * padding) * i / 5;
-                ctx.beginPath();
-                ctx.moveTo(padding, y);
-                ctx.lineTo(width - padding, y);
-                ctx.stroke();
-
-                // Y軸ラベル
-                const value = maxBalance * (5 - i) / 5;
-                ctx.fillStyle = '#666';
-                ctx.font = '12px sans-serif';
-                ctx.textAlign = 'right';
-                ctx.fillText(formatNumber(value), padding - 10, y + 4);
-            }
-
-            // X軸
-            ctx.beginPath();
-            ctx.moveTo(padding, height - padding);
-            ctx.lineTo(width - padding, height - padding);
-            ctx.stroke();
-
-            // 残高ライン描画
-            ctx.strokeStyle = '#667eea';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-
-            schedule.forEach((item, index) => {
-                const x = padding + (width - 2 * padding) * index / (maxMonths - 1);
-                const y = height - padding - (height - 2 * padding) * item.balance / maxBalance;
-
-                if (index === 0) {
-                    ctx.moveTo(x, y);
-                } else {
-                    ctx.lineTo(x, y);
-                }
-            });
-
-            ctx.stroke();
-
-            // タイトル
-            ctx.fillStyle = '#333';
-            ctx.font = 'bold 14px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('残高推移', width / 2, 20);
-
-            // 軸ラベル
-            ctx.font = '12px sans-serif';
-            ctx.fillText('月数', width / 2, height - 10);
+            const resultSection = document.getElementById('resultSection');
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth' });
         }
 
         function displayTable(schedule) {
@@ -606,30 +478,11 @@
         }
 
         function resetForm() {
-            // 結果セクションのみをクリア（入力値はそのまま保持）
             document.getElementById('resultSection').style.display = 'none';
             document.getElementById('messageArea').innerHTML = '';
             document.getElementById('summary').innerHTML = '';
             document.getElementById('scheduleBody').innerHTML = '';
         }
-
-        // ウィンドウリサイズ時にグラフを再描画
-        window.addEventListener('resize', function() {
-            if (document.getElementById('resultSection').style.display !== 'none') {
-                const scheduleBody = document.getElementById('scheduleBody');
-                if (scheduleBody.children.length > 0) {
-                    // スケジュールデータから再構築
-                    const schedule = [];
-                    for (let row of scheduleBody.children) {
-                        schedule.push({
-                            month: parseInt(row.cells[0].textContent),
-                            balance: parseFloat(row.cells[5].textContent.replace(/[^\d]/g, ''))
-                        });
-                    }
-                    drawChart(schedule);
-                }
-            }
-        });
     </script>
 </body>
 </html>
